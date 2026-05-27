@@ -4,7 +4,8 @@
   "description": "A browser extension to copy text emojis.",
   "version": "1.018",
   "permissions": [
-    "clipboardWrite"
+    "clipboardWrite",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html",
