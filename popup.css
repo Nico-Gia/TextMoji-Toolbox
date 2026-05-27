@@ -88,8 +88,15 @@ button.emojiPart:hover {
 }
 
 #eyesBtn:hover, #armsBtn:hover, #mouthBtn:hover {
-    background-color: #87CEEB; 
+    background-color: #87CEEB;
     color: black;
+}
+
+.partFilter.active {
+    background-color: #FFD700;
+    color: black;
+    box-shadow: inset 2px 2px 0px #888;
+    transform: translate(2px, 2px);
 }
 
 button#copyTextMoji{
@@ -109,6 +116,13 @@ button#copyTextMoji{
 
 #textmojiEditor {
 margin-bottom: 30px;
+}
+
+#actionRow {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
 }
 
 
@@ -143,8 +157,15 @@ margin-bottom: 30px;
 }
 
 .filter:hover {
-    background-color: #87CEEB; 
+    background-color: #87CEEB;
     color: black;
+}
+
+.filter.active {
+    background-color: #FFD700;
+    color: black;
+    box-shadow: inset 2px 2px 0px #888;
+    transform: translate(2px, 2px);
 }
 
 .emoji-list {
@@ -157,6 +178,31 @@ margin-bottom: 30px;
 
 .hidden {
     display: none;
+}
+
+.copy-toast {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background-color: #000;
+    color: #FFD700;
+    padding: 8px 16px;
+    border: 2px solid black;
+    box-shadow: 2px 2px 0px #888;
+    font-family: "Courier New", Courier, monospace;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 
@@ -218,8 +264,15 @@ button#addTextmoji:hover {
 
 
 #toolboxButton:hover {
-    background-color: #FFD700; 
+    background-color: #FFD700;
     color: black;
+}
+
+#toolboxButton.active {
+    background-color: #FFD700;
+    color: black;
+    box-shadow: inset 2px 2px 0px #888;
+    transform: translate(2px, 2px);
 }
 
 

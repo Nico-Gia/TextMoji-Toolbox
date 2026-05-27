@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="filter-list">
-        <button class="filter all">ALL</button>
+        <button class="filter all active">ALL</button>
         <button class="filter happy">HAPPY</button>
         <button class="filter angry">ANGRY</button>
         <button class="filter dance">DANCE</button>
@@ -28,28 +28,31 @@
                 <button class="eyes emojiPart" data-emoji=" ♥ "> ♥ </button>
     
                 <!-- MOUTH -->
-                <button class="mouth emojiPart hidden" data-emoji="ー">ー</button>
-                <button class="mouth emojiPart hidden" data-emoji=" o "> o </button>
-                <button class="mouth emojiPart hidden" data-emoji=" ω "> ω </button>
-                <button class="mouth emojiPart hidden" data-emoji=" ᴗ "> ᴗ </button>
-                <button class="mouth emojiPart hidden" data-emoji=" ෴ "> ෴ </button>
-                <button class="mouth emojiPart hidden" data-emoji=" ❥ "> ❥ </button>
-                <button class="mouth emojiPart hidden" data-emoji=" ∇ "> ∇ </button>
+                <button class="mouth emojiPart" data-emoji="ー">ー</button>
+                <button class="mouth emojiPart" data-emoji=" o "> o </button>
+                <button class="mouth emojiPart" data-emoji=" ω "> ω </button>
+                <button class="mouth emojiPart" data-emoji=" ᴗ "> ᴗ </button>
+                <button class="mouth emojiPart" data-emoji=" ෴ "> ෴ </button>
+                <button class="mouth emojiPart" data-emoji=" ❥ "> ❥ </button>
+                <button class="mouth emojiPart" data-emoji=" ∇ "> ∇ </button>
     
                 <!-- ARMS -->
-                <button class="arm emojiPart hidden" data-emoji="＼">＼</button>
-                <button class="arm emojiPart hidden" data-emoji=" ／ "> ／ </button>
-                <button class="arm emojiPart hidden" data-emoji=" ง "> ง </button>
-                <button class="arm emojiPart hidden" data-emoji=" ﾍ "> ﾍ </button>
-                <button class="arm emojiPart hidden" data-emoji=" ╯ "> ╯ </button>
-                <button class="arm emojiPart hidden" data-emoji=" ｢ "> ｢ </button>
-                <button class="arm emojiPart hidden" data-emoji=" ╮ "> ╮ </button>
+                <button class="arm emojiPart" data-emoji="＼">＼</button>
+                <button class="arm emojiPart" data-emoji=" ／ "> ／ </button>
+                <button class="arm emojiPart" data-emoji=" ง "> ง </button>
+                <button class="arm emojiPart" data-emoji=" ﾍ "> ﾍ </button>
+                <button class="arm emojiPart" data-emoji=" ╯ "> ╯ </button>
+                <button class="arm emojiPart" data-emoji=" ｢ "> ｢ </button>
+                <button class="arm emojiPart" data-emoji=" ╮ "> ╮ </button>
             </div>
-            <button  id="eyesBtn" class="filterAdd">eyes</button>
-            <button id="armsBtn" class="filterAdd">arms</button>
-            <button id="mouthBtn" class="filterAdd">mouth</button>
-            <button id="resetBtn" class="filterAdd">reset</button>
-            <button id="copyTextMoji">Copy</button>
+            <button id="allPartsBtn" class="filterAdd partFilter active">all</button>
+            <button  id="eyesBtn" class="filterAdd partFilter">eyes</button>
+            <button id="armsBtn" class="filterAdd partFilter">arms</button>
+            <button id="mouthBtn" class="filterAdd partFilter">mouth</button>
+            <div id="actionRow">
+                <button id="resetBtn" class="filterAdd">reset</button>
+                <button id="copyTextMoji">Copy</button>
+            </div>
         </div>
     </div>
 

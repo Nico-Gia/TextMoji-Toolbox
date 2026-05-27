@@ -9,12 +9,16 @@ document.addEventListener('DOMContentLoaded', function () {
     toolboxButton.addEventListener('click', function () {
         toolboxDiv.classList.toggle("hidden");
         seperator.classList.toggle("hidden");
+        toolboxButton.classList.toggle("active");
     });
 
     filterButtons.forEach(button => {
         button.addEventListener('click', function () {
             const filterClass = button.classList[1]; // Target second class
-            const updatedEmojiButtons = document.querySelectorAll('.emoji'); 
+            const updatedEmojiButtons = document.querySelectorAll('.emoji');
+
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
 
             // Show all emojis if "all" is selected
             if (filterClass === "all") {
@@ -28,19 +32,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Emoji copy functionality
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.textContent = message;
+        toast.className = 'copy-toast';
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 200);
+        }, 1000);
+    }
+
     function attachEmojiCopyListeners() {
         document.querySelectorAll(".emoji").forEach(button => {
             button.addEventListener('click', function () {
                 const emoji = button.getAttribute('data-emoji');
 
                 navigator.clipboard.writeText(emoji).then(() => {
-                    const feedback = document.createElement('span');
-                    feedback.textContent = 'Copied!';
-                    feedback.style.color = 'green';
-                    feedback.style.marginLeft = '10px';
-                    button.parentNode.appendChild(feedback);
-
-                    setTimeout(() => feedback.remove(), 1000);
+                    showToast('Copied!');
                 }).catch(err => console.error('Failed to copy text: ', err));
             });
         });
@@ -93,18 +103,26 @@ document.addEventListener('DOMContentLoaded', function () {
     const armsBtn = document.getElementById("armsBtn");
     const mouthBtn = document.getElementById("mouthBtn");
 
-    function showCategory(category) {
-        console.log(`Filtering: ${category}`);
-        
+    const partFilterButtons = document.querySelectorAll(".partFilter");
+    const allPartsBtn = document.getElementById("allPartsBtn");
+
+    function showCategory(category, activeBtn) {
         const emojiParts = document.querySelectorAll(".emojiPart");
         emojiParts.forEach(part => {
-            part.style.display = part.classList.contains(category) ? "block" : "none";
+            if (category === "all") {
+                part.style.display = "block";
+            } else {
+                part.style.display = part.classList.contains(category) ? "block" : "none";
+            }
         });
+        partFilterButtons.forEach(btn => btn.classList.remove("active"));
+        activeBtn.classList.add("active");
     }
 
-    if (eyesBtn) eyesBtn.addEventListener("click", () => showCategory("eyes"));
-    if (armsBtn) armsBtn.addEventListener("click", () => showCategory("arm"));
-    if (mouthBtn) mouthBtn.addEventListener("click", () => showCategory("mouth"));
+    if (allPartsBtn) allPartsBtn.addEventListener("click", () => showCategory("all", allPartsBtn));
+    if (eyesBtn) eyesBtn.addEventListener("click", () => showCategory("eyes", eyesBtn));
+    if (armsBtn) armsBtn.addEventListener("click", () => showCategory("arm", armsBtn));
+    if (mouthBtn) mouthBtn.addEventListener("click", () => showCategory("mouth", mouthBtn));
 
     // Add clicked emoji to text input
     function attachEmojiPartListeners() {
@@ -124,13 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (emojiText !== "") {
             // Copy text to clipboard
             navigator.clipboard.writeText(emojiText).then(() => {
-                const feedback = document.createElement('span');
-                feedback.textContent = 'Copied!';
-                feedback.style.color = 'green';
-                feedback.style.marginLeft = '10px';
-                copyTextMoji.parentNode.appendChild(feedback);
-
-                setTimeout(() => feedback.remove(), 1000);
+                showToast('Copied!');
             }).catch(err => console.error('Failed to copy text: ', err));
         }
     });
